@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: retro-arcade-invaders
+  namespace: openshift-gitops
+spec:
+  destination:
+    namespace: retro-arcade-invaders
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: kubernetes/game-invaders
+    repoURL: REPO_URL
+    targetRevision: HEAD
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+    automated: {}

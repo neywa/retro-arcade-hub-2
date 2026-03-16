@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacman</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div class="game-container">
+    <h1>Pacman</h1>
+    <div class="game-header">
+      <span>Score: <span id="score">0</span></span>
+      <span>Lives: <span id="lives">3</span></span>
+    </div>
+    <canvas id="gameCanvas" width="448" height="496"></canvas>
+    <div class="controls">
+      <p>Arrow Keys to move. Eat dots, avoid ghosts!</p>
+    </div>
+    <button id="startButton">Start Game</button>
+    <div id="messageBox" class="message-box" style="display: none;">
+      <p id="messageText"></p>
+      <button id="messageButton">OK</button>
+    </div>
+  </div>
+  <script src="/src/game.js"></script>
+</body>
+</html>

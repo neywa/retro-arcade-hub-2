@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: retro-arcade-invaders-route
+  labels:
+    app: retro-arcade-hub-2
+    component: game-invaders
+spec:
+  to:
+    kind: Service
+    name: retro-arcade-invaders-service
+    weight: 100
+  port:
+    targetPort: 8080
+  wildcardPolicy: None

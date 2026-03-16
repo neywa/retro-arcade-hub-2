@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro Arcade Hub 2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #1a202c; color: #e2e8f0; display: flex; flex-direction: column; min-height: 100vh; justify-content: center; align-items: center; padding: 1rem; }
+    .game-card { background-color: #2d3748; border: 2px solid #4a5568; transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; }
+    .game-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3); }
+    .button-primary { background-color: #63b3ed; color: #1a202c; font-weight: bold; transition: background-color 0.2s ease-in-out; }
+    .button-primary:hover { background-color: #4299e1; }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="max-w-4xl mx-auto p-6 bg-gray-800 rounded-lg shadow-xl border border-gray-700">
+    <header class="text-center mb-8">
+      <h1 class="text-5xl font-extrabold text-blue-400 mb-4 tracking-tight">Retro Arcade Hub 2</h1>
+      <p class="text-xl text-gray-300">Classic games on OpenShift — Tetris, Space Invaders, Pacman.</p>
+    </header>
+    <main>
+      <section class="mb-10">
+        <h2 class="text-3xl font-bold text-blue-300 mb-6 text-center">Available Games</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="game-card p-6 rounded-lg flex flex-col items-center text-center">
+            <img src="https://placehold.co/120x120/4a5568/e2e8f0?text=TETRIS" alt="Tetris" class="rounded-full mb-4 border-2 border-blue-400">
+            <h3 class="text-2xl font-semibold text-white mb-2">Tetris</h3>
+            <p class="text-gray-400 mb-4">Stack blocks and clear lines.</p>
+            <a href="#" id="link-tetris" target="_blank" rel="noopener noreferrer" class="button-primary py-2 px-6 rounded-full text-lg">Play Now</a>
+          </div>
+          <div class="game-card p-6 rounded-lg flex flex-col items-center text-center">
+            <img src="https://placehold.co/120x120/4a5568/e2e8f0?text=INVADERS" alt="Space Invaders" class="rounded-full mb-4 border-2 border-blue-400">
+            <h3 class="text-2xl font-semibold text-white mb-2">Space Invaders</h3>
+            <p class="text-gray-400 mb-4">Defend Earth from alien invaders.</p>
+            <a href="#" id="link-invaders" target="_blank" rel="noopener noreferrer" class="button-primary py-2 px-6 rounded-full text-lg">Play Now</a>
+          </div>
+          <div class="game-card p-6 rounded-lg flex flex-col items-center text-center">
+            <img src="https://placehold.co/120x120/4a5568/e2e8f0?text=PACMAN" alt="Pacman" class="rounded-full mb-4 border-2 border-blue-400">
+            <h3 class="text-2xl font-semibold text-white mb-2">Pacman</h3>
+            <p class="text-gray-400 mb-4">Eat dots and avoid ghosts.</p>
+            <a href="#" id="link-pacman" target="_blank" rel="noopener noreferrer" class="button-primary py-2 px-6 rounded-full text-lg">Play Now</a>
+          </div>
+        </div>
+      </section>
+      <section class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-blue-300 mb-4">About</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Sample workload for OpenShift 4. Each game runs as a container; deploy with GitOps (Argo CD). Set GAME_TETRIS_URL, GAME_INVADERS_URL, GAME_PACMAN_URL to your Route URLs, or leave unset to use placeholders.</p>
+      </section>
+    </main>
+    <footer class="text-center text-gray-500 text-sm mt-8 pt-6 border-t border-gray-700">&copy; Retro Arcade Hub 2</footer>
+  </div>
+  <script src="/config.js"></script>
+  <script>
+    (function() {
+      var tetris = (typeof window.GAME_TETRIS_URL === 'string' && window.GAME_TETRIS_URL) ? window.GAME_TETRIS_URL : '#';
+      var invaders = (typeof window.GAME_INVADERS_URL === 'string' && window.GAME_INVADERS_URL) ? window.GAME_INVADERS_URL : '#';
+      var pacman = (typeof window.GAME_PACMAN_URL === 'string' && window.GAME_PACMAN_URL) ? window.GAME_PACMAN_URL : '#';
+      document.getElementById('link-tetris').href = tetris;
+      document.getElementById('link-invaders').href = invaders;
+      document.getElementById('link-pacman').href = pacman;
+    })();
+  </script>
+</body>
+</html>

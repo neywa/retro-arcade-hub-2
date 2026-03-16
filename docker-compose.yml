@@ -1,0 +1,33 @@
+# Local testing: run portal + all games. Portal at http://localhost:8080, games at 8081-8083.
+services:
+  portal:
+    build:
+      context: apps/portal
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      GAME_TETRIS_URL: "http://localhost:8081"
+      GAME_INVADERS_URL: "http://localhost:8082"
+      GAME_PACMAN_URL: "http://localhost:8083"
+
+  tetris:
+    build:
+      context: apps/game-tetris
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8080"
+
+  invaders:
+    build:
+      context: apps/game-invaders
+      dockerfile: Dockerfile
+    ports:
+      - "8082:8080"
+
+  pacman:
+    build:
+      context: apps/game-pacman
+      dockerfile: Dockerfile
+    ports:
+      - "8083:8080"
